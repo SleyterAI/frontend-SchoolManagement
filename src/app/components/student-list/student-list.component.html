@@ -1,0 +1,20 @@
+<div class="student-page">
+  <h2>Gestión de alumnos ({{ totalStudents() }})</h2>
+
+  @if (errorMessage()) {
+    <div class="error-banner">{{ errorMessage() }}</div>
+  }
+
+  <app-student-form
+    [studentToEdit]="selectedStudent()"
+    (formSubmit)="onFormSubmit($event)"
+    (cancelEdit)="onCancelEdit()"
+  />
+
+  <app-student-table
+    [students]="students()"
+    (selectStudent)="onSelectStudent($event)"
+    (deleteStudent)="onDeleteStudent($event)"
+  />
+
+</div>

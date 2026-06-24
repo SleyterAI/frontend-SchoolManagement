@@ -1,0 +1,52 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="student-form">
+  <h3>{{ isEditMode ? 'Editar alumno' : 'Nuevo alumno' }}</h3>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Nombre</mat-label>
+    <input matInput formControlName="firstName" />
+    @if (form.controls.firstName.invalid && form.controls.firstName.touched) {
+      <mat-error>Nombre requerido (mínimo 2 caracteres)</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Apellido</mat-label>
+    <input matInput formControlName="lastName" />
+    @if (form.controls.lastName.invalid && form.controls.lastName.touched) {
+      <mat-error>Apellido requerido</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Email</mat-label>
+    <input matInput type="email" formControlName="email" />
+    @if (form.controls.email.invalid && form.controls.email.touched) {
+      <mat-error>Email inválido</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Edad</mat-label>
+    <input matInput type="number" formControlName="age" />
+    @if (form.controls.age.invalid && form.controls.age.touched) {
+      <mat-error>Edad entre 5 y 100</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Grado</mat-label>
+    <input matInput formControlName="grade" placeholder="Ej: 3ro" />
+    @if (form.controls.grade.invalid && form.controls.grade.touched) {
+      <mat-error>Grado requerido</mat-error>
+    }
+  </mat-form-field>
+
+  <div class="actions">
+    <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+      {{ isEditMode ? 'Actualizar' : 'Crear' }}
+    </button>
+    @if (isEditMode) {
+      <button mat-stroked-button type="button" (click)="onCancel()">Cancelar</button>
+    }
+  </div>
+</form>
